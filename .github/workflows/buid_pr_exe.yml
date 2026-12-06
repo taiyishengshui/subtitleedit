@@ -7,7 +7,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           repository: SubtitleEdit/subtitleedit
-          ref: refs/pull/17448/head
+          ref: refs/pull/17431/head
       - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: '10.0.x'
