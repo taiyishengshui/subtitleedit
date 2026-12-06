@@ -1,0 +1,15 @@
+name: Build PR 17448
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          repository: SubtitleEdit/subtitleedit   # 关键：指向 base 仓库
+          ref: refs/pull/17448/head               # 关键：拉取 PR 的 head 提交
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet restore SubtitleEdit.sln
+      - run: dotnet build SubtitleEdit.sln -c Release --no-restore
